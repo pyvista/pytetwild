@@ -1,6 +1,12 @@
 """Wrapper for fTetWild."""
 
-from . import _accessor as _accessor
+# Register the accessor eagerly when the optional PyVista dependency is available.
+try:
+    from . import _accessor as _accessor
+except ModuleNotFoundError as exc:
+    if exc.name != "pyvista" and not (exc.name or "").startswith("pyvista."):
+        raise
+
 from .pytetwild import tetrahedralize, tetrahedralize_csg, tetrahedralize_pv  # noqa: F401
 
 try:
